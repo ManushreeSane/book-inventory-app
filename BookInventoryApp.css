@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: #2c3e50;
+  color: #fff;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Row background gradients using attribute selectors */
+tr[class="read"] {
+  background-image: linear-gradient(to right, #e8f5e9, #c8e6c9);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(to right, #ffebee, #ffcdd2);
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(to right, #fff8e1, #ffecb3);
+}
+
+/* All span elements set to inline-block */
+span {
+  display: inline-block;
+}
+
+/* Status badge styles using attribute selectors */
+tr[class="to-read"] span[class="status"] {
+  border: 2px solid #c62828;
+  background-image: linear-gradient(to right, #ef5350, #e53935);
+  color: #fff;
+  border-radius: 15px;
+  text-align: center;
+}
+
+tr[class="read"] span[class="status"] {
+  border: 2px solid #2e7d32;
+  background-image: linear-gradient(to right, #66bb6a, #43a047);
+  color: #fff;
+  border-radius: 15px;
+  text-align: center;
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 2px solid #f57c00;
+  background-image: linear-gradient(to right, #ffa726, #fb8c00);
+  color: #fff;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* Shared dimensions for status and rate spans */
+span[class="status"],
+span[class^="rate"] {
+  height: 30px;
+  width: 100px;
+  padding: 4px 8px;
+}
+
+/* Rating dots base styles */
+span[class^="rate"] > span {
+  border: 1px solid #555;
+  border-radius: 50%;
+  margin: 0 2px;
+  height: 16px;
+  width: 16px;
+  background-color: #e0e0e0;
+}
+
+/* Filled rating dots using attribute selectors */
+span[class~="one"] > span:first-child {
+  background-image: linear-gradient(to bottom, #ffd54f, #ffb300);
+}
+
+span[class~="two"] > span:nth-child(-n + 2) {
+  background-image: linear-gradient(to bottom, #ffd54f, #ffb300);
+}
+
+span[class~="three"] > span {
+  background-image: linear-gradient(to bottom, #ffd54f, #ffb300);
+}
